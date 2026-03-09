@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>행복한 복어가족 소개 홈페이지</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>행복한 복어가족 소개 홈페이지</h1>
+      <p>가족의 인사말, 행사, 소식을 저장하는 우리만의 공간</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card intro-card">
+      <h2>우리 가족 소개</h2>
+      <p>
+        이 홈페이지는 가족의 따뜻한 인사말과 소중한 행사, 즐거운 소식을
+        기록하기 위한 저장형 홈페이지입니다.
+      </p>
+    </section>
+
+    <!-- 인사말 -->
+    <section class="card">
+      <div class="section-head">
+        <h2>최근 인사말</h2>
+        <button class="secondary" onclick="loadSection('greetings')">새로고침</button>
+      </div>
+
+      <form id="greetingsForm" class="editor-form" data-section="greetings">
+        <input type="hidden" name="id" />
+        <div class="field">
+          <label>인사말</label>
+          <textarea name="content" rows="3" placeholder="가족에게 전할 인사말을 입력하세요" required></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="submit">저장</button>
+          <button type="button" class="secondary cancel-btn hidden">취소</button>
+        </div>
+      </form>
+
+      <div id="greetingsList" class="item-list"></div>
+    </section>
+
+    <!-- 가족 행사 -->
+    <section class="card">
+      <div class="section-head">
+        <h2>가족 행사</h2>
+        <button class="secondary" onclick="loadSection('events')">새로고침</button>
+      </div>
+
+      <form id="eventsForm" class="editor-form" data-section="events">
+        <input type="hidden" name="id" />
+        <div class="grid-2">
+          <div class="field">
+            <label>행사 제목</label>
+            <input type="text" name="title" placeholder="예: 엄마 생신" required />
+          </div>
+          <div class="field">
+            <label>날짜</label>
+            <input type="date" name="date" required />
+          </div>
+        </div>
+        <div class="field">
+          <label>내용</label>
+          <textarea name="content" rows="3" placeholder="행사 내용을 입력하세요" required></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="submit">저장</button>
+          <button type="button" class="secondary cancel-btn hidden">취소</button>
+        </div>
+      </form>
+
+      <div id="eventsList" class="item-list"></div>
+    </section>
+
+    <!-- 가족 소식 -->
+    <section class="card">
+      <div class="section-head">
+        <h2>가족 소식</h2>
+        <button class="secondary" onclick="loadSection('news')">새로고침</button>
+      </div>
+
+      <form id="newsForm" class="editor-form" data-section="news">
+        <input type="hidden" name="id" />
+        <div class="field">
+          <label>제목</label>
+          <input type="text" name="title" placeholder="소식 제목을 입력하세요" required />
+        </div>
+        <div class="field">
+          <label>내용</label>
+          <textarea name="content" rows="4" placeholder="가족 소식을 입력하세요" required></textarea>
+        </div>
+        <div class="btn-row">
+          <button type="submit">저장</button>
+          <button type="button" class="secondary cancel-btn hidden">취소</button>
+        </div>
+      </form>
+
+      <div id="newsList" class="item-list"></div>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
